@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Uhrzeit auf Deutsch (A1)</title>
+<meta name="claude:search" content="Interaktive Übungs-App zur Uhrzeit auf Deutsch (Niveau A1). Eine analoge Uhr mit 24-Stunden-Anzeige, offizielle und inoffizielle Zeitangaben, Auswahl- und Schreiben-Modus mit Umlaut-Buttons, Audio, Tipps und Punktestand. Dunkles Design für das Handy. Auch: German clock time quiz, Uhrzeit lernen.">
+
+<style>
+:root{--bg:#0b1020;--card:#141a2e;--card2:#1b2340;--line:#262f4d;--tx:#e8ecf8;--mu:#8c96b8;--ac:#6c8cff;--ok:#34d399;--bad:#f87171;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100vh;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+main{max-width:480px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.back{color:var(--ac);text-decoration:none;font-weight:600;padding:8px 0}
+.score{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700}
+h1{font-size:28px;margin:10px 0 12px;letter-spacing:-.5px}
+h1 small{font-size:14px;color:var(--bg);background:var(--ac);border-radius:6px;padding:2px 7px;vertical-align:middle;margin-left:6px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:10px}
+.seg button{flex:1;background:none;border:0;color:var(--mu);font:600 15px inherit;font-family:inherit;padding:10px 4px;border-radius:10px;cursor:pointer}
+.seg button.on{background:var(--ac);color:#0b1020}
+.meta{display:flex;justify-content:space-between;color:var(--mu);font-size:14px;margin:6px 2px}
+.bar{height:8px;background:var(--card);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .35s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:12px}
+#clk{display:block;width:min(100%,280px);margin:0 auto;touch-action:none}
+#clk .face{fill:var(--card2);stroke:var(--line);stroke-width:3}
+#clk .t{stroke:var(--mu);stroke-width:1}
+#clk .T{stroke:var(--tx);stroke-width:2.2}
+#clk text{fill:var(--tx);font:600 14px -apple-system,Helvetica,Arial,sans-serif;text-anchor:middle}
+#clk .h{stroke:var(--tx);stroke-width:5;stroke-linecap:round}
+#clk .m{stroke:var(--ac);stroke-width:3.5;stroke-linecap:round}
+#clk circle.c{fill:var(--ac)}
+.explore #clk{cursor:grab}
+#dig{text-align:center;font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:2px;margin:8px 0 0}
+#dig small{display:block;font-size:13px;color:var(--mu);letter-spacing:0;font-weight:500}
+#ask{text-align:center;color:var(--mu);margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{background:var(--card2);border:1.5px solid var(--line);color:var(--tx);font:600 17px inherit;font-family:inherit;padding:14px;border-radius:14px;text-align:left;cursor:pointer}
+.opt:disabled{opacity:.4}
+.opt.ok{border-color:var(--ok);background:rgba(52,211,153,.15);opacity:1}
+.opt.bad{border-color:var(--bad);background:rgba(248,113,113,.15);opacity:1}
+.chars{display:flex;gap:8px;margin-bottom:8px}
+.chars button{flex:1;font:700 20px inherit;font-family:inherit;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:10px 0}
+#in{width:100%;font:18px inherit;font-family:inherit;background:var(--bg);color:var(--tx);border:1.5px solid var(--line);border-radius:14px;padding:14px;outline:none}
+#in:focus{border-color:var(--ac)}
+#in.ok{border-color:var(--ok)}
+#in.bad{border-color:var(--bad)}
+.row{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;font:700 15px inherit;font-family:inherit;border-radius:14px;padding:13px 6px;border:1px solid var(--line);background:var(--card2);color:var(--tx);cursor:pointer}
+.btn.pri{background:var(--ac);color:#0b1020;border-color:var(--ac)}
+.btn:disabled{opacity:.4}
+button:focus-visible,a:focus-visible,#in:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#fb{min-height:24px;margin-top:10px;text-align:center;font-weight:600}
+#fb.ok{color:var(--ok)}#fb.bad{color:var(--bad)}#fb.i{color:var(--mu)}
+.ex{display:grid;gap:8px}
+.ex div{background:var(--card2);border-radius:14px;padding:12px 14px}
+.ex span{display:block;color:var(--mu);font-size:13px}
+.ex b{font-size:18px}
+.hint{text-align:center;color:var(--mu);font-size:14px;margin:0 0 10px}
+#end{text-align:center;padding:26px 16px}
+#end .big{font-size:56px;font-weight:800}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="back" href="https://hassan8489838-droid.github.io/german-quiz/">← Zurück zum Quiz</a>
+  <div class="score" aria-live="polite">⭐ <span id="sc">0</span> Punkte</div>
+</header>
+<h1>Uhrzeit <small>A1</small></h1>
+
+<div class="seg" id="fmt" role="group" aria-label="Format">
+  <button data-v="off" class="on">Offiziell</button>
+  <button data-v="inf">Inoffiziell</button>
+</div>
+<div class="seg" id="mode" role="group" aria-label="Modus">
+  <button data-v="choice" class="on">Auswahl</button>
+  <button data-v="write">Schreiben</button>
+  <button data-v="explore">Erkunden</button>
+</div>
+
+<div id="pg">
+  <div class="meta"><span id="meta">Frage 1 von 10</span><span id="fmtinfo"></span></div>
+  <div class="bar"><i id="pb"></i></div>
+</div>
+
+<section class="card" id="game">
+  <svg id="clk" viewBox="0 0 200 200" role="img" aria-label="Analoge Uhr"></svg>
+  <div id="dig">00:00</div>
+  <div id="ask">Wie spät ist es?</div>
+
+  <div id="pChoice" class="opts"></div>
+
+  <div id="pWrite" class="hide">
+    <div class="chars">
+      <button type="button" data-c="ä">ä</button><button type="button" data-c="ö">ö</button><button type="button" data-c="ü">ü</button><button type="button" data-c="ß">ß</button>
+    </div>
+    <input id="in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Antwort">
+    <div class="row">
+      <button class="btn pri" id="chk">Prüfen</button>
+      <button class="btn" id="sol">Lösung</button>
+    </div>
+  </div>
+
+  <div id="pExplore" class="ex hide">
+    <p class="hint">Ziehe an der Uhr, um die Zeit zu ändern.</p>
+    <div><span>Offiziell</span><b id="e1"></b></div>
+    <div><span>Inoffiziell</span><b id="e2"></b></div>
+  </div>
+
+  <div id="fb" class="i" role="status"></div>
+
+  <div class="row">
+    <button class="btn" id="hintb">💡 Tipp</button>
+    <button class="btn" id="aud">🔊 Hören</button>
+    <button class="btn pri" id="next" disabled>Weiter</button>
+  </div>
+</section>
+
+<section class="card hide" id="end">
+  <div class="big" id="endn">0</div>
+  <p id="endt"></p>
+  <button class="btn pri" id="again" style="width:100%">Nochmal spielen</button>
+</section>
+</main>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const TOTAL=10;
+const H1=['ein','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'];
+const H2=['eins',...H1.slice(1)];
+const U=['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn','neunzehn'];
+const T=['','','zwanzig','dreißig','vierzig','fünfzig'];
+function mw(m){if(m<20)return U[m];const u=m%10,t=Math.floor(m/10);return u?(u==1?'ein':U[u])+'und'+T[t]:T[t]}
+function hw(h){return h==1?'ein':h==21?'einundzwanzig':mw(h)}
+const off=(h,m)=>(h==0?'null':hw(h))+' Uhr'+(m?' '+mw(m):'');
+function inf(h,m){const a=h%12||12,n=a%12+1,x=H2[a-1],y=H2[n-1];
+  switch(m){case 0:return H1[a-1]+' Uhr';case 5:return 'fünf nach '+x;case 10:return 'zehn nach '+x;case 15:return 'Viertel nach '+x;case 20:return 'zwanzig nach '+x;case 25:return 'fünf vor halb '+y;case 30:return 'halb '+y;case 35:return 'fünf nach halb '+y;case 40:return 'zwanzig vor '+y;case 45:return 'Viertel vor '+y;case 50:return 'zehn vor '+y;default:return 'fünf vor '+y}}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const norm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(es ist )?(um )?/,'');
+const two=n=>String(n).padStart(2,'0');
+
+let fmt='off',mode='choice',idx=0,score=0,q={h:14,m:30},hint=0,done=0,wrong=0,scored=0,last='';
+const ans=()=>cap(fmt=='off'?off(q.h,q.m):inf(q.h,q.m));
+const rnd=n=>Math.floor(Math.random()*n);
+const fmtTxt=(h,m)=>cap(fmt=='off'?off(h,m):inf(h,m));
+
+/* Uhr zeichnen */
+const svg=$('#clk');
+(function(){let s='<circle class="face" cx="100" cy="100" r="96"/>';
+  for(let i=0;i<60;i++){const a=i*6*Math.PI/180,l=i%5?3:8,r=91;
+    s+=`<line class="${i%5?'t':'T'}" x1="${(100+Math.sin(a)*r).toFixed(1)}" y1="${(100-Math.cos(a)*r).toFixed(1)}" x2="${(100+Math.sin(a)*(r-l)).toFixed(1)}" y2="${(100-Math.cos(a)*(r-l)).toFixed(1)}"/>`}
+  for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;s+=`<text x="${(100+Math.sin(a)*70).toFixed(1)}" y="${(105-Math.cos(a)*70).toFixed(1)}">${i}</text>`}
+  s+='<line id="hh" class="h" x1="100" y1="100" x2="100" y2="60"/><line id="mh" class="m" x1="100" y1="100" x2="100" y2="30"/><circle class="c" cx="100" cy="100" r="5"/>';
+  svg.innerHTML=s})();
+function draw(){
+  $('#hh').setAttribute('transform',`rotate(${(q.h%12)*30+q.m/2} 100 100)`);
+  $('#mh').setAttribute('transform',`rotate(${q.m*6} 100 100)`);
+  $('#dig').innerHTML=two(q.h)+':'+two(q.m)+'<small>Uhr (24 Stunden)</small>';
+}
+
+/* Audio */
+function say(t){
+  if(!('speechSynthesis' in window)){fb('Audio wird auf diesem Gerät nicht unterstützt.','bad');return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.85;
+    const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith('de'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}
+}
+function fb(t,c){const f=$('#fb');f.textContent=t;f.className=c||'i'}
+
+/* Frage erzeugen */
+function newQ(){
+  let k;do{q={h:rnd(24),m:rnd(12)*5};k=q.h+':'+q.m}while(k==last);last=k;
+  hint=done=wrong=scored=0;render();
+}
+function render(){
+  const ex=mode=='explore';
+  $('#game').classList.toggle('explore',ex);
+  $('#pg').classList.toggle('hide',ex);
+  $('#pChoice').classList.toggle('hide',mode!='choice');
+  $('#pWrite').classList.toggle('hide',mode!='write');
+  $('#pExplore').classList.toggle('hide',!ex);
+  $('#hintb').classList.toggle('hide',ex);
+  $('#next').classList.toggle('hide',ex);
+  $('#sc').textContent=score;
+  $('#meta').textContent='Frage '+Math.min(idx+1,TOTAL)+' von '+TOTAL;
+  $('#fmtinfo').textContent=fmt=='off'?'Offiziell':'Inoffiziell';
+  $('#pb').style.width=(idx+(done?1:0))/TOTAL*100+'%';
+  draw();
+  fb('');$('#hintb').disabled=false;$('#next').disabled=!done;
+  if(ex){$('#ask').textContent='Erkunde die Uhr';expl();return}
+  $('#ask').textContent=mode=='choice'?'Wie spät ist es? Wähle die richtige Antwort.':'Wie spät ist es? Schreibe die Zeit '+(fmt=='off'?'offiziell':'inoffiziell')+'.';
+  if(mode=='choice')buildOpts();else{
+    const i=$('#in');i.value='';i.disabled=false;i.className='';
+    i.placeholder=fmt=='off'?'z. B. dreizehn Uhr fünfzehn':'z. B. Viertel nach eins';
+    $('#chk').disabled=$('#sol').disabled=false;
+  }
+}
+function buildOpts(){
+  const a=ans(),set=[a];
+  while(set.length<4){const h=Math.random()<.5?q.h:rnd(24),m=Math.random()<.5?q.m:rnd(12)*5;const t=fmtTxt(h,m);if(!set.some(x=>norm(x)==norm(t)))set.push(t)}
+  set.sort(()=>Math.random()-.5);
+  const box=$('#pChoice');box.innerHTML='';
+  set.forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>pick(b,t);box.appendChild(b)});
+}
+function pts(n){if(scored)return;scored=1;score+=n;$('#sc').textContent=score}
+function finish(){done=1;$('#next').disabled=false;$('#pb').style.width=(idx+1)/TOTAL*100+'%'}
+
+function pick(b,t){
+  if(done)return;
+  const right=norm(t)==norm(ans());
+  document.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(norm(o.textContent)==norm(ans()))o.classList.add('ok')});
+  if(right){const p=hint?5:10;pts(p);fb('✅ Richtig! +'+p+' Punkte','ok')}
+  else{b.classList.add('bad');pts(0);fb('❌ Leider falsch. Richtig: '+ans(),'bad')}
+  say(ans());finish();
+}
+function check(){
+  if(done||mode!='write')return;
+  const v=norm($('#in').value);if(!v)return;
+  const i=$('#in');
+  if(v==norm(ans())){const p=(hint||wrong)?5:10;pts(p);i.className='ok';i.disabled=true;$('#chk').disabled=$('#sol').disabled=true;fb('✅ Richtig! +'+p+' Punkte','ok');say(ans());finish()}
+  else{wrong=1;i.className='bad';fb('❌ Nicht ganz. Versuche es noch einmal oder tippe auf Lösung.','bad')}
+}
+function solution(){
+  if(done||mode!='write')return;
+  pts(0);const i=$('#in');i.value=ans();i.className='ok';i.disabled=true;$('#chk').disabled=$('#sol').disabled=true;
+  fb('Lösung: '+ans(),'i');say(ans());finish();
+}
+function tip(){
+  if(done||hint)return;hint=1;$('#hintb').disabled=true;
+  if(mode=='choice'){
+    const w=[...document.querySelectorAll('.opt')].filter(o=>norm(o.textContent)!=norm(ans())&&!o.disabled);
+    if(w.length)w[rnd(w.length)].disabled=true;
+    fb('💡 Eine falsche Antwort wurde entfernt. (Max. 5 Punkte)','i');
+  }else{
+    const m=ans().split(' ').map(w=>w.charAt(0)+'_'.repeat(Math.max(0,w.length-1))).join('  ');
+    fb('💡 '+m+'  (Max. 5 Punkte)','i');$('#in').focus();
+  }
+}
+function next(){
+  if(!done)return;
+  idx++;
+  if(idx>=TOTAL){
+    $('#game').classList.add('hide');$('#end').classList.remove('hide');$('#pb').style.width='100%';
+    $('#endn').textContent=score+' / '+TOTAL*10;
+    $('#endt').textContent=score>=90?'Ausgezeichnet! Du kannst die Uhrzeit sehr gut sagen.':score>=60?'Gut gemacht! Übe noch ein bisschen.':'Übe weiter – es lohnt sich! Nutze den Modus „Erkunden“.';
+    return}
+  newQ();
+}
+function expl(){
+  $('#e1').textContent=cap(off(q.h,q.m));$('#e2').textContent=cap(inf(q.h,q.m));
+}
+
+/* Uhr ziehen (Erkunden) */
+let drag=0;
+function mv(e){
+  const r=svg.getBoundingClientRect();
+  let a=Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2))*180/Math.PI;if(a<0)a+=360;
+  const nm=Math.round(a/30)*5%60;let d=nm-q.m;if(d>30)d-=60;if(d<-30)d+=60;
+  const tot=(q.h*60+q.m+d+1440)%1440;q.h=Math.floor(tot/60);q.m=tot%60;draw();expl();
+}
+svg.addEventListener('pointerdown',e=>{if(mode!='explore')return;drag=1;try{svg.setPointerCapture(e.pointerId)}catch(_){}mv(e)});
+svg.addEventListener('pointermove',e=>{if(drag)mv(e)});
+addEventListener('pointerup',()=>{drag=0});
+addEventListener('pointercancel',()=>{drag=0});
+
+/* Events */
+$('#fmt').onclick=e=>{const b=e.target.closest('button');if(!b)return;fmt=b.dataset.v;
+  document.querySelectorAll('#fmt button').forEach(x=>x.classList.toggle('on',x==b));hint=done=wrong=0;render()};
+$('#mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.v;
+  document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x==b));hint=done=wrong=0;render()};
+document.querySelectorAll('.chars button').forEach(b=>{
+  b.addEventListener('pointerdown',e=>e.preventDefault());
+  b.addEventListener('click',()=>{const i=$('#in');if(i.disabled)return;i.focus();const s=i.selectionStart??i.value.length,en=i.selectionEnd??s;
+    i.setRangeText(b.dataset.c,s,en,'end');})});
+$('#in').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();done?next():check()}});
+$('#chk').onclick=check;$('#sol').onclick=solution;$('#hintb').onclick=tip;$('#next').onclick=next;
+$('#aud').onclick=()=>say(fmt=='off'?off(q.h,q.m):inf(q.h,q.m));
+$('#again').onclick=()=>{idx=0;score=0;$('#end').classList.add('hide');$('#game').classList.remove('hide');newQ()};
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+newQ();
+})();
+</script>
+</body>
+</html>
